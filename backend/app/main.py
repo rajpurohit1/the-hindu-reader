@@ -25,9 +25,11 @@ app = FastAPI(title="The Hindu Reader API", version="1.5.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:8501",
-        "http://127.0.0.1:8501",
-    ],
+    "http://localhost:8501",
+    "http://127.0.0.1:8501",
+],
+
+    allow_origin_regex=r"https://.*\.streamlit\.app",
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "OPTIONS"],
     allow_headers=["*"],
