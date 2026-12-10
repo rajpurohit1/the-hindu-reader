@@ -1,0 +1,28 @@
+THE HINDU READER v1.5 PATCH
+
+This patch adds per-PDF reading progress to the Dashboard and improves the contrast of the Pending Pages section.
+
+FILES TO REPLACE
+1. hindu_patch/frontend/streamlit_app.py
+   Replace: your-project/frontend/streamlit_app.py
+
+2. hindu_patch/backend/app/main.py
+   Replace: your-project/backend/app/main.py
+
+INSTALLATION (Windows / VS Code)
+1. Stop Streamlit and FastAPI with Ctrl+C in their respective terminals.
+2. Make a backup copy of the two existing files.
+3. Copy the two files from this patch into the matching folders in your project and replace the old files.
+4. Start the backend again:
+   .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+5. In a second terminal, start the frontend:
+   .\.venv\Scripts\python.exe -m streamlit run frontend\streamlit_app.py
+
+IMPORTANT
+- Do not delete or replace .venv, .env, storage, or your database file.
+- No database migration is required. The existing database structure is unchanged.
+- A page counts as completed when either:
+  (a) it is explicitly marked "No articles on this page", or
+  (b) every article manually added to that page has at least one saved learning-content entry.
+- Merely entering an article heading or optional original article text does not mark a page completed.
+- The Dashboard now shows a green progress bar for every uploaded PDF: completed pages / total pages.
